@@ -1,0 +1,17 @@
+{
+    "$schema": "http://json.schemastore.org/dotnetcli.host",
+    "symbolInfo": {
+        "team": {
+            "longName": "team",
+            "shortName": "t"
+        },
+        "modtype": {
+            "longName": "modtype",
+            "shortName": "mt"
+        },
+        "devkit": {
+            "longName": "devkit",
+            "shortName": "dk"
+        }
+    }
+}

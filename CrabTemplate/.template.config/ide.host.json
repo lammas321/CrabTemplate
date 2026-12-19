@@ -1,0 +1,26 @@
+{
+    "$schema": "http://json.schemastore.org/ide.host",
+    "icon": "icon.png",
+    "tags": [
+        {
+            "type": "platform",
+            "add": [
+                "Windows"
+            ]
+        }
+    ],
+    "symbolInfo": [
+        {
+            "id": "team",
+            "isVisible": true
+        },
+        {
+            "id": "modtype",
+            "isVisible": true
+        },
+        {
+            "id": "devkit",
+            "isVisible": true
+        }
+    ]
+}

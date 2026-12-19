@@ -1,0 +1,114 @@
+{
+    "$schema": "http://json.schemastore.org/template",
+    "identity": "lammas123.CrabTemplate",
+    "name": "Crab Game Mod",
+    "shortName": "crabmod",
+    "description": "A BepInEx mod for Crab Game",
+    "author": "lammas123",
+    "classifications": ["Crab Game", "BepInEx", "Mod"],
+    "tags": {
+        "language": "C#",
+        "type": "solution"
+    },
+    "sourceName": "CrabTemplate",
+    "preferNameDirectory": true,
+    "guids": [
+        "383840CB-D2BE-4D60-9823-2801FEC70A4B",
+        "6B922B73-99ED-4763-B48F-EF63BFFE133D",
+        "FB2255D1-41E3-488A-92C6-9B38A4012913"
+    ],
+    "symbols": {
+        "team": {
+            "type": "parameter",
+            "datatype": "text",
+            "isRequired": true,
+            "displayName": "Thunderstore team",
+            "description": "The Thunderstore team you'll upload the mod with, or your name if you don't have one",
+            "replaces": "YourName"
+        },
+        "modtype": {
+            "type": "parameter",
+            "datatype": "choice",
+            "defaultValue": "plugin",
+            "displayName": "Mod type",
+            "description": "What kind of mod to make",
+            "choices": [
+                { "choice": "plugin", "displayName": "Plugin", "description": "Runs with the game and changes what it does, which is what most mods are" },
+                { "choice": "patcher", "displayName": "Patcher", "description": "Changes assemblies before the game uses them" }
+            ]
+        },
+        "modTypeProperty": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "<Version>1.0.0</Version>",
+            "parameters": {
+                "cases": [
+                    { "condition": "(modtype == \"patcher\")", "value": "<Version>1.0.0</Version>\r\n\r\n\t\t<ModType>Patcher</ModType>" },
+                    { "condition": "", "value": "<Version>1.0.0</Version>" }
+                ]
+            }
+        },
+        "devkit": {
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "false",
+            "isEnabled": "modtype == \"plugin\"",
+            "displayName": "Use CrabDevKit",
+            "description": "Sets a plugin up to use CrabDevKit, a library with utilities for Crab Game mods"
+        },
+        "modReference": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "<!-- <ModReference Include=\"lammas123.CrabDevKit\" /> -->",
+            "parameters": {
+                "cases": [
+                    { "condition": "(devkit)", "value": "<ModReference Include=\"lammas123.CrabDevKit\" />" },
+                    { "condition": "", "value": "<!-- <ModReference Include=\"lammas123.CrabDevKit\" /> -->" }
+                ]
+            }
+        },
+        "pluginAttributes": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "[BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]",
+            "parameters": {
+                "cases": [
+                    { "condition": "(devkit)", "value": "[BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]\r\n[BepInDependency(\"lammas123.CrabDevKit\")]" },
+                    { "condition": "", "value": "[BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]" }
+                ]
+            }
+        },
+        "manifestDependencies": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "\"BepInEx-BepInExPack_CrabGame-6.0.577\"",
+            "parameters": {
+                "cases": [
+                    { "condition": "(devkit)", "value": "\"BepInEx-BepInExPack_CrabGame-6.0.577\",\r\n        \"lammas123-CrabDevKit-1.4.0\"" },
+                    { "condition": "", "value": "\"BepInEx-BepInExPack_CrabGame-6.0.577\"" }
+                ]
+            }
+        }
+    },
+    "sources": [
+        {
+            "copyOnly": ["Build/**", "Properties/**", "Intermediary.cs", ".editorconfig", "**/*.png"],
+            "exclude": [".git/**", ".vs/**", "bin/**", "obj/**", ".template.config/**", "**/*.user", "Thunderstore/*.zip", "README.md", "CHANGELOG.md", "Update-Mods.ps1"],
+            "modifiers": [
+                {
+                    "condition": "(modtype == \"patcher\")",
+                    "exclude": ["Plugin.cs", "Patches.cs", "Intermediary.cs"]
+                }
+            ]
+        },
+        {
+            "condition": "(modtype == \"patcher\")",
+            "source": ".template.config/Patcher/",
+            "target": "./"
+        },
+        {
+            "source": ".template.config/Starter/",
+            "target": "./"
+        }
+    ]
+}

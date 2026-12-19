@@ -1,0 +1,9 @@
+{
+    "name": "CrabTemplate",
+    "version_number": "1.0.0",
+    "description": "What your mod does, in one sentence.",
+    "website_url": "",
+    "dependencies": [
+        "BepInEx-BepInExPack_CrabGame-6.0.577"
+    ]
+}
